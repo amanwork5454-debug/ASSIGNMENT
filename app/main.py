@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from sqlalchemy import text
 
@@ -13,11 +15,9 @@ from app.db.models import Base
 
 configure_logging()
 
-app = FastAPI(title="AI Photo Manager", version="0.1.0")
 
-
-@app.on_event("startup")
-def startup() -> None:
+@asynccontextmanager
+async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
     with engine.begin() as connection:
         try:
@@ -25,6 +25,10 @@ def startup() -> None:
         except Exception:
             # Extension creation is optional for sqlite/local fallbacks.
             pass
+    yield
+
+
+app = FastAPI(title="AI Photo Manager", version="0.1.0", lifespan=lifespan)
 
 
 app.include_router(health_router)
