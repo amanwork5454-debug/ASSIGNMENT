@@ -1,6 +1,7 @@
 celery==5.4.0
 fastapi==0.115.0
 imagehash==4.3.1
+opencv-python-headless==4.10.0.84
 pillow==11.0.0
 psycopg2-binary==2.9.9
 pydantic-settings==2.5.2
